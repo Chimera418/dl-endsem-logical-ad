@@ -45,5 +45,20 @@ Inside `EnhancedPDN_S` (BN-free student branch), each retained component operate
 4. **Pareto Deployment Frontier:**
    - **Maximum Accuracy & Cross-Category Calibration:** **`E21_FPN_CrissCross_Transformer`** (`90.88%` Mean / `87.36%` Pooled, `12.13M` params, `13.45 ms` / `74.3 FPS`).
    - **Ultra-Lightweight Edge Deployment:** **`E15_CrissCross`** (`90.74%` Mean / `85.33%` Pooled, `8.14M` params [`-33%`], `11.09 ms` / `90.2 FPS`).
-5. **Next Step (Individual 5-Category Benchmark):**
-   - Evaluate **`E21_FPN_CrissCross_Transformer`** in the zero-training-pooling Individual 5-Category setting (plus concatenated `1,136`-image pooled test evaluation) via `notebooks/06_colab_individual_winner.ipynb` for direct comparison against published per-category benchmarks (`PUAD 91.58%`, `SALAD 91.52%`, `LogiCo 87.86%`, `CSAD 86.54%`, `GCAD 86.52%`, `ComAD 76.03%`).
+5. **Individual 5-Category Benchmark (Zero Training Pooling) — Eliminating Multi-Category Collapse:**
+   Training 5 completely separate `E21_FPN_CrissCross_Transformer` models (1 per category, identical 200-epoch `seed=42` protocol) and evaluating both per-category and on the concatenated `1,136`-image pooled test set revealed a landmark finding:
+
+| Category / Setup | A2 PUAD Ind (5 Models) | A2 PUAD Comb (1 Model) | A2 Δ (Comb − Ind) | **`E21` Ind (5 Models)** | **`E21` Comb (1 Model)** | **`E21` Δ (Comb − Ind)** |
+|---|---:|---:|---:|---:|---:|---:|
+| Breakfast Box | `91.47%` | `90.99%` | `-0.48 pp` | `90.57%` | **`91.93%`** | **`+1.36 pp`** |
+| Juice Bottle | `99.88%` | `97.58%` | `-2.30 pp` | **`99.75%`** | `97.70%` | `-2.05 pp` |
+| Pushpins | `96.82%` | `86.73%` | `-10.10 pp` | `97.93%` | **`99.22%`** | **`+1.29 pp`** |
+| Screw Bag | `74.49%` | `67.87%` | `-6.62 pp` | `68.64%` | **`70.28%`** | **`+1.64 pp`** |
+| Splicing Connectors | `95.22%` | `94.64%` | `-0.58 pp` | **`96.16%`** | `95.26%` | `-0.90 pp` |
+| **Category Mean (Unweighted)** | **`91.58%`** | `87.56%` | **`-4.02 pp`** | `90.61%` | **`90.88%`** | **`+0.27 pp`** |
+| **Pooled Test Set (`1,136` imgs)** | `86.30%` | `83.30%` | **`-3.00 pp`** | `84.84%` | **`87.36%`** | **`+2.52 pp`** |
+
+   - **Elimination of Multi-Category Collapse:** While original A2 PUAD suffered a severe **`-4.02 pp` Mean / `-3.00 pp` Pooled** collapse when unifying all 5 categories into 1 model (with `Pushpins` dropping `-10.10 pp`), our proposed **`E21_FPN_CrissCross_Transformer`** *inverted* this penalty into a **positive multi-category transfer gain (`+0.27 pp` Mean, `+2.52 pp` Pooled)**!
+   - **1 Model Beating 5 Models on Joint Scoring:** A **single** Combined `E21` model (`87.36%` Pooled Raw, `12.13M` params) outperforms even **5 separate A2 PUAD specialist models** (`86.30%` Pooled Raw, `40.29M` total params) by **`+1.06 pp`** on the joint `1,136`-image test set while reducing total deployed parameters by `3.3×`.
+   - **Capacity-to-Data Explanation:** Because `E21` has `9.44M` trainable parameters (`1.76×` `PDN-S`), single-category training (~`350` images = only `44` steps/epoch) under-utilizes its global relational capacity (and `Screw Bag` Individual stopped early at epoch 58 after a single-batch spike at epoch 59), whereas multi-category training (`1,778` images, `222` steps/epoch) strongly regularizes the `FPN + CrissCross + 2D Transformer` hierarchy (`val_loss = 0.7677`).
+
