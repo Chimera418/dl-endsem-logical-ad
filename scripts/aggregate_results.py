@@ -22,11 +22,15 @@ def collect_rows(search_dirs: List[Path]) -> List[Dict[str, Any]]:
                 j = json.load(fh)
             if j.get("smoke_test"):
                 continue
+            m = j["metrics"]
+            per_cat = m.get("per_category_auroc", {})
+            if not all(c in per_cat for c in CATS):
+                # Skip single-category individual runs (aggregated separately in individual_summary.json)
+                continue
             tag = j.get("run_tag", p.parent.name)
             if tag in seen:
                 continue
             seen.add(tag)
-            m = j["metrics"]
             eff = j.get("efficiency", {})
             imp = m.get("improvement_over_puad", {})
             gpu = (j.get("environment") or {}).get("gpu") or {}
@@ -56,6 +60,7 @@ def collect_rows(search_dirs: List[Path]) -> List[Dict[str, Any]]:
                     "gpu": gpu.get("name", "N/A"),
                 }
             )
+    rows.sort(key=lambda r: r["run_tag"])
     return rows
 
 
