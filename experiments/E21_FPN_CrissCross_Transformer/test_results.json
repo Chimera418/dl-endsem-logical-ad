@@ -1,0 +1,253 @@
+{
+  "exp_id": "E21_FPN_CrissCross_Transformer",
+  "run_tag": "E21_FPN_CrissCross_Transformer",
+  "mode": "train",
+  "smoke_test": false,
+  "description": "Full Progressive Integration: Winning PDN-S + 4-level FPN + Criss-Cross (R=2) + 2-layer Pre-LN Transformer",
+  "seed": 42,
+  "checkpoint_path": "/content/Endsem/checkpoints/E21_FPN_CrissCross_Transformer/best_checkpoint.pth",
+  "checkpoint_epoch": 192,
+  "checkpoint_best_val_loss": 0.767665525384916,
+  "metrics": {
+    "primary_anomaly_type": "logical_anomalies",
+    "n_images_scored": 1136,
+    "n_test_good": 575,
+    "n_test_logical": 561,
+    "n_structural_in_final_auroc": 0,
+    "per_category_auroc": {
+      "breakfast_box": 0.9193243562485236,
+      "juice_bottle": 0.9770002996703626,
+      "pushpins": 0.9921962095875139,
+      "screw_bag": 0.7028239798970923,
+      "splicing_connectors": 0.9526143790849673
+    },
+    "combined_mean_auroc": 0.9087918448976919,
+    "pooled_auroc": 0.8735797876462837,
+    "improvement_over_puad": {
+      "delta_combined_mean_pp": 3.3185,
+      "delta_pooled_pp": 4.0539,
+      "reference_combined_mean_auroc": 0.8756068935170369,
+      "reference_pooled_auroc": 0.8330403782066185
+    },
+    "sub_branch_diagnostics": {
+      "efficientad_only": {
+        "combined_mean_auroc": 0.8473482619114436,
+        "pooled_auroc": 0.8378206618615827,
+        "per_category_auroc": {
+          "breakfast_box": 0.709425939050319,
+          "juice_bottle": 0.9677105184297273,
+          "pushpins": 0.9926739926739926,
+          "screw_bag": 0.600933349288022,
+          "splicing_connectors": 0.9659975101151572
+        }
+      },
+      "mahalanobis_only": {
+        "combined_mean_auroc": 0.8426661734917008,
+        "pooled_auroc": 0.7713554987212276,
+        "per_category_auroc": {
+          "breakfast_box": 0.9612567918733759,
+          "juice_bottle": 0.9616421935870543,
+          "pushpins": 0.7255136168179647,
+          "screw_bag": 0.714311355749671,
+          "splicing_connectors": 0.8506069094304388
+        }
+      }
+    },
+    "calibration": {
+      "efficientad_mean": 0.09219834723922073,
+      "efficientad_std": 0.09198071314824374,
+      "mahalanobis_mean": 10.453201490028192,
+      "mahalanobis_std": 2.7451576468438277,
+      "n_fit_images": 1778,
+      "feature_dim": 384,
+      "n_calibration_images": 305,
+      "fit_split": "ALL categories train/good (pooled)",
+      "calibration_split": "ALL categories validation/good (pooled)",
+      "puad_stage_wall_clock_s": 78.152
+    }
+  },
+  "efficiency": {
+    "trainable_parameters": 9435267,
+    "frozen_parameters": 2694144,
+    "total_parameters": 12129411,
+    "total_parameters_m": 12.129,
+    "trainable_parameters_m": 9.435,
+    "total_gflops": 95.1229,
+    "components": {
+      "teacher": {
+        "total_params": 2694144,
+        "trainable_params": 0,
+        "gflops": 30.6278
+      },
+      "student": {
+        "total_params": 8338947,
+        "trainable_params": 8338947,
+        "gflops": 59.7091
+      },
+      "autoencoder": {
+        "total_params": 1096320,
+        "trainable_params": 1096320,
+        "gflops": 4.786
+      }
+    },
+    "inference_latency_ms_mean": 13.451,
+    "inference_latency_ms_std": 0.213,
+    "throughput_fps": 74.34,
+    "peak_inference_gpu_memory_mib": 222.21,
+    "warmup_runs": 20,
+    "timed_runs": 100,
+    "peak_training_gpu_memory_mib": 2909.63
+  },
+  "training_summary": {
+    "exp_id": "E21_FPN_CrissCross_Transformer",
+    "smoke_test": false,
+    "batch_size": 8,
+    "mixed_precision": "torch.bfloat16",
+    "epochs_configured": 200,
+    "epochs_run": 200,
+    "total_iterations_run": 44600,
+    "stop_reason": "max_epochs_reached",
+    "best_epoch": 192,
+    "best_val_loss": 0.767665525384916,
+    "train_loss_at_best_epoch": 0.6408219507356663,
+    "wall_clock_s": 14346.17,
+    "peak_training_gpu_memory_mib": 2909.63,
+    "quantiles": {
+      "q_a_student": 0.040373340249061584,
+      "q_b_student": 0.06752119958400726,
+      "q_a_autoencoder": 0.041046325117349625,
+      "q_b_autoencoder": 0.194574236869812
+    },
+    "early_stopping": {
+      "minimum_validation_loss": 0.767665525384916,
+      "epoch_of_minimum": 192,
+      "epoch_validation_loss_began_worsening": 22,
+      "early_stopping_epoch": null,
+      "patience": 10,
+      "min_delta": 0.0,
+      "epochs_run": 200
+    },
+    "environment": {
+      "python_version": "3.13.16",
+      "python_executable": "/usr/bin/python3",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "torch_version": "2.14.1+cu130",
+      "torch_cuda_version": "13.0",
+      "cudnn_version": 92800,
+      "cuda_available": true,
+      "gpu": {
+        "name": "NVIDIA L4",
+        "total_memory_gib": 22.03,
+        "total_memory_mib": 22563,
+        "capability": "8.9",
+        "bf16_supported": true
+      },
+      "nvidia_driver": "580.82.07",
+      "system_ram": {
+        "total_gb": 52.96,
+        "available_gb": 47.41,
+        "used_percent": 10.5
+      },
+      "disk": {
+        "path": "/content/Endsem/experiments/E21_FPN_CrissCross_Transformer",
+        "free_gb": 223.02,
+        "total_gb": 235.68
+      },
+      "numpy_version": "2.4.6",
+      "packages": {
+        "torchvision": "0.29.1+cu130",
+        "timm": "1.0.31",
+        "thop": "0.1.1",
+        "einops": "0.8.2",
+        "sklearn": "1.6.1",
+        "mamba_ssm": null
+      }
+    }
+  },
+  "dataset_audit": {
+    "dataset_root": "/content/data/mvtec_loco_anomaly_detection",
+    "per_category": {
+      "breakfast_box": {
+        "n_train": 351,
+        "n_val": 62,
+        "n_test_good": 102,
+        "n_test_logical": 83,
+        "n_test_structural": 90
+      },
+      "juice_bottle": {
+        "n_train": 335,
+        "n_val": 54,
+        "n_test_good": 94,
+        "n_test_logical": 142,
+        "n_test_structural": 94
+      },
+      "pushpins": {
+        "n_train": 372,
+        "n_val": 69,
+        "n_test_good": 138,
+        "n_test_logical": 91,
+        "n_test_structural": 81
+      },
+      "screw_bag": {
+        "n_train": 360,
+        "n_val": 60,
+        "n_test_good": 122,
+        "n_test_logical": 137,
+        "n_test_structural": 82
+      },
+      "splicing_connectors": {
+        "n_train": 360,
+        "n_val": 60,
+        "n_test_good": 119,
+        "n_test_logical": 108,
+        "n_test_structural": 85
+      }
+    },
+    "pooled": {
+      "n_train_normal": 1778,
+      "n_validation_normal": 305,
+      "n_test_good": 575,
+      "n_test_logical": 561,
+      "n_test_structural_excluded": 432,
+      "n_images_final_auroc": 1136,
+      "structural_included_in_final_auroc": 0
+    },
+    "warnings": []
+  },
+  "environment": {
+    "python_version": "3.13.16",
+    "python_executable": "/usr/bin/python3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch_version": "2.14.1+cu130",
+    "torch_cuda_version": "13.0",
+    "cudnn_version": 92800,
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA L4",
+      "total_memory_gib": 22.03,
+      "total_memory_mib": 22563,
+      "capability": "8.9",
+      "bf16_supported": true
+    },
+    "nvidia_driver": "580.82.07",
+    "system_ram": {
+      "total_gb": 52.96,
+      "available_gb": 47.51,
+      "used_percent": 10.3
+    },
+    "disk": {
+      "path": "/content/Endsem/experiments/E21_FPN_CrissCross_Transformer",
+      "free_gb": 223.12,
+      "total_gb": 235.68
+    },
+    "numpy_version": "2.4.6",
+    "packages": {
+      "torchvision": "0.29.1+cu130",
+      "timm": "1.0.31",
+      "thop": "0.1.1",
+      "einops": "0.8.2",
+      "sklearn": "1.6.1",
+      "mamba_ssm": null
+    }
+  }
+}

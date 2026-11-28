@@ -1,0 +1,187 @@
+{
+  "exp_id": "E15_CrissCross",
+  "run_tag": "E15_CrissCross",
+  "mode": "eval",
+  "smoke_test": false,
+  "description": "Winning PDN-S PUAD + Recurrent Criss-Cross Attention (R=2) after conv3 (256x59x59)",
+  "seed": 42,
+  "checkpoint_path": "/content/Endsem/checkpoints/E15_CrissCross/best_checkpoint.pth",
+  "checkpoint_epoch": 184,
+  "checkpoint_best_val_loss": 1.0086568648186631,
+  "metrics": {
+    "primary_anomaly_type": "logical_anomalies",
+    "n_images_scored": 1136,
+    "n_test_good": 575,
+    "n_test_logical": 561,
+    "n_structural_in_final_auroc": 0,
+    "per_category_auroc": {
+      "breakfast_box": 0.9141270966217813,
+      "juice_bottle": 0.9698831285585856,
+      "pushpins": 0.9770664118490204,
+      "screw_bag": 0.7164652387220295,
+      "splicing_connectors": 0.9594615624027389
+    },
+    "combined_mean_auroc": 0.9074006876308311,
+    "pooled_auroc": 0.853296132682322,
+    "improvement_over_puad": {
+      "delta_combined_mean_pp": 3.1794,
+      "delta_pooled_pp": 2.0256,
+      "reference_combined_mean_auroc": 0.8756068935170369,
+      "reference_pooled_auroc": 0.8330403782066185
+    },
+    "sub_branch_diagnostics": {
+      "efficientad_only": {
+        "combined_mean_auroc": 0.8612338305495056,
+        "pooled_auroc": 0.8191459350538635,
+        "per_category_auroc": {
+          "breakfast_box": 0.7819513347507677,
+          "juice_bottle": 0.9367695534911595,
+          "pushpins": 0.9698996655518395,
+          "screw_bag": 0.6476606437716884,
+          "splicing_connectors": 0.9698879551820727
+        }
+      },
+      "mahalanobis_only": {
+        "combined_mean_auroc": 0.8428684924385049,
+        "pooled_auroc": 0.7505107339378438,
+        "per_category_auroc": {
+          "breakfast_box": 0.9495629577132058,
+          "juice_bottle": 0.965537908300869,
+          "pushpins": 0.7672400063704412,
+          "screw_bag": 0.7078497068325955,
+          "splicing_connectors": 0.8241518829754125
+        }
+      }
+    },
+    "calibration": {
+      "efficientad_mean": 0.06979149461258202,
+      "efficientad_std": 0.05141926553628261,
+      "mahalanobis_mean": 10.89609895623618,
+      "mahalanobis_std": 3.193870375099867,
+      "n_fit_images": 1778,
+      "feature_dim": 384,
+      "n_calibration_images": 305,
+      "fit_split": "ALL categories train/good (pooled)",
+      "calibration_split": "ALL categories validation/good (pooled)",
+      "puad_stage_wall_clock_s": 79.393
+    }
+  },
+  "efficiency": {
+    "trainable_parameters": 5445633,
+    "frozen_parameters": 2694144,
+    "total_parameters": 8139777,
+    "total_parameters_m": 8.14,
+    "trainable_parameters_m": 5.446,
+    "total_gflops": 77.0472,
+    "components": {
+      "teacher": {
+        "total_params": 2694144,
+        "trainable_params": 0,
+        "gflops": 30.6278
+      },
+      "student": {
+        "total_params": 4349313,
+        "trainable_params": 4349313,
+        "gflops": 41.6334
+      },
+      "autoencoder": {
+        "total_params": 1096320,
+        "trainable_params": 1096320,
+        "gflops": 4.786
+      }
+    },
+    "inference_latency_ms_mean": 11.091,
+    "inference_latency_ms_std": 0.183,
+    "throughput_fps": 90.17,
+    "peak_inference_gpu_memory_mib": 140.15,
+    "warmup_runs": 20,
+    "timed_runs": 100
+  },
+  "training_summary": null,
+  "dataset_audit": {
+    "dataset_root": "/content/data/mvtec_loco_anomaly_detection",
+    "per_category": {
+      "breakfast_box": {
+        "n_train": 351,
+        "n_val": 62,
+        "n_test_good": 102,
+        "n_test_logical": 83,
+        "n_test_structural": 90
+      },
+      "juice_bottle": {
+        "n_train": 335,
+        "n_val": 54,
+        "n_test_good": 94,
+        "n_test_logical": 142,
+        "n_test_structural": 94
+      },
+      "pushpins": {
+        "n_train": 372,
+        "n_val": 69,
+        "n_test_good": 138,
+        "n_test_logical": 91,
+        "n_test_structural": 81
+      },
+      "screw_bag": {
+        "n_train": 360,
+        "n_val": 60,
+        "n_test_good": 122,
+        "n_test_logical": 137,
+        "n_test_structural": 82
+      },
+      "splicing_connectors": {
+        "n_train": 360,
+        "n_val": 60,
+        "n_test_good": 119,
+        "n_test_logical": 108,
+        "n_test_structural": 85
+      }
+    },
+    "pooled": {
+      "n_train_normal": 1778,
+      "n_validation_normal": 305,
+      "n_test_good": 575,
+      "n_test_logical": 561,
+      "n_test_structural_excluded": 432,
+      "n_images_final_auroc": 1136,
+      "structural_included_in_final_auroc": 0
+    },
+    "warnings": []
+  },
+  "environment": {
+    "python_version": "3.13.16",
+    "python_executable": "/usr/bin/python3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch_version": "2.14.1+cu130",
+    "torch_cuda_version": "13.0",
+    "cudnn_version": 92800,
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA L4",
+      "total_memory_gib": 22.03,
+      "total_memory_mib": 22563,
+      "capability": "8.9",
+      "bf16_supported": true
+    },
+    "nvidia_driver": "580.82.07",
+    "system_ram": {
+      "total_gb": 52.96,
+      "available_gb": 49.22,
+      "used_percent": 7.1
+    },
+    "disk": {
+      "path": "/content/Endsem/experiments/E15_CrissCross",
+      "free_gb": 222.5,
+      "total_gb": 235.68
+    },
+    "numpy_version": "2.4.6",
+    "packages": {
+      "torchvision": "0.29.1+cu130",
+      "timm": "1.0.31",
+      "thop": "0.1.1",
+      "einops": "0.8.2",
+      "sklearn": "1.6.1",
+      "mamba_ssm": null
+    }
+  }
+}

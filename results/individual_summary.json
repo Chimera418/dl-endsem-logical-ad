@@ -1,0 +1,22 @@
+{
+  "exp_id": "E21_FPN_CrissCross_Transformer",
+  "config": "configs/E21_fpn_crisscross_transformer.yaml",
+  "n_test_total": 1136,
+  "n_test_good": 575,
+  "n_test_logical": 561,
+  "per_category_auroc": {
+    "breakfast_box": 0.9057406094968109,
+    "juice_bottle": 0.9975277195085406,
+    "pushpins": 0.979296066252588,
+    "screw_bag": 0.6863707071915759,
+    "splicing_connectors": 0.9616402116402117
+  },
+  "individual_mean_auroc": 0.9061150628179455,
+  "individual_pooled_raw_auroc": 0.8484042470743237,
+  "individual_pooled_efficientad_auroc": 0.8201813531736805,
+  "individual_pooled_mahalanobis_auroc": 0.7911028442997753,
+  "delta_mean_vs_a2_puad_ind": -0.009684937182054432,
+  "delta_mean_vs_a3_salad_ind": -0.009084937182054498,
+  "delta_pooled_vs_a2_puad_ind": -0.014595752925676275,
+  "delta_pooled_vs_e21_combined": -0.02519575292567633
+}

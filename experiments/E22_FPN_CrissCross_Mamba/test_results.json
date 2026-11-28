@@ -1,0 +1,253 @@
+{
+  "exp_id": "E22_FPN_CrissCross_Mamba",
+  "run_tag": "E22_FPN_CrissCross_Mamba",
+  "mode": "train",
+  "smoke_test": false,
+  "description": "Full Progressive Integration (Linear SSM): Winning PDN-S + 4-level FPN + Criss-Cross (R=2) + 2D Mamba",
+  "seed": 42,
+  "checkpoint_path": "/content/Endsem/checkpoints/E22_FPN_CrissCross_Mamba/best_checkpoint.pth",
+  "checkpoint_epoch": 197,
+  "checkpoint_best_val_loss": 0.8117900274168605,
+  "metrics": {
+    "primary_anomaly_type": "logical_anomalies",
+    "n_images_scored": 1136,
+    "n_test_good": 575,
+    "n_test_logical": 561,
+    "n_structural_in_final_auroc": 0,
+    "per_category_auroc": {
+      "breakfast_box": 0.8995983935742972,
+      "juice_bottle": 0.9811207671561283,
+      "pushpins": 0.9847905717470935,
+      "screw_bag": 0.6446093095608473,
+      "splicing_connectors": 0.9536258948023654
+    },
+    "combined_mean_auroc": 0.8927489873681462,
+    "pooled_auroc": 0.864257924513679,
+    "improvement_over_puad": {
+      "delta_combined_mean_pp": 1.7142,
+      "delta_pooled_pp": 3.1218,
+      "reference_combined_mean_auroc": 0.8756068935170369,
+      "reference_pooled_auroc": 0.8330403782066185
+    },
+    "sub_branch_diagnostics": {
+      "efficientad_only": {
+        "combined_mean_auroc": 0.8386776736113088,
+        "pooled_auroc": 0.8320204603580563,
+        "per_category_auroc": {
+          "breakfast_box": 0.7549019607843137,
+          "juice_bottle": 0.9771501348516632,
+          "pushpins": 0.9821627647714604,
+          "screw_bag": 0.5563599377767141,
+          "splicing_connectors": 0.9228135698723934
+        }
+      },
+      "mahalanobis_only": {
+        "combined_mean_auroc": 0.8355957279561992,
+        "pooled_auroc": 0.7680818414322251,
+        "per_category_auroc": {
+          "breakfast_box": 0.9431845027167493,
+          "juice_bottle": 0.9680851063829787,
+          "pushpins": 0.7434304825609174,
+          "screw_bag": 0.6830202225679073,
+          "splicing_connectors": 0.8402583255524432
+        }
+      }
+    },
+    "calibration": {
+      "efficientad_mean": 0.0874457299861996,
+      "efficientad_std": 0.056358370792774434,
+      "mahalanobis_mean": 10.613553630483809,
+      "mahalanobis_std": 2.896825130889238,
+      "n_fit_images": 1778,
+      "feature_dim": 384,
+      "n_calibration_images": 305,
+      "fit_split": "ALL categories train/good (pooled)",
+      "calibration_split": "ALL categories validation/good (pooled)",
+      "puad_stage_wall_clock_s": 78.149
+    }
+  },
+  "efficiency": {
+    "trainable_parameters": 8812675,
+    "frozen_parameters": 2694144,
+    "total_parameters": 11506819,
+    "total_parameters_m": 11.507,
+    "trainable_parameters_m": 8.813,
+    "total_gflops": 94.8023,
+    "components": {
+      "teacher": {
+        "total_params": 2694144,
+        "trainable_params": 0,
+        "gflops": 30.6278
+      },
+      "student": {
+        "total_params": 7716355,
+        "trainable_params": 7716355,
+        "gflops": 59.3885
+      },
+      "autoencoder": {
+        "total_params": 1096320,
+        "trainable_params": 1096320,
+        "gflops": 4.786
+      }
+    },
+    "inference_latency_ms_mean": 15.605,
+    "inference_latency_ms_std": 0.197,
+    "throughput_fps": 64.08,
+    "peak_inference_gpu_memory_mib": 208.86,
+    "warmup_runs": 20,
+    "timed_runs": 100,
+    "peak_training_gpu_memory_mib": 4596.28
+  },
+  "training_summary": {
+    "exp_id": "E22_FPN_CrissCross_Mamba",
+    "smoke_test": false,
+    "batch_size": 8,
+    "mixed_precision": "torch.bfloat16",
+    "epochs_configured": 200,
+    "epochs_run": 200,
+    "total_iterations_run": 44600,
+    "stop_reason": "max_epochs_reached",
+    "best_epoch": 197,
+    "best_val_loss": 0.8117900274168605,
+    "train_loss_at_best_epoch": 0.6761900156552616,
+    "wall_clock_s": 19657.42,
+    "peak_training_gpu_memory_mib": 4596.28,
+    "quantiles": {
+      "q_a_student": 0.04525471851229668,
+      "q_b_student": 0.07477279007434845,
+      "q_a_autoencoder": 0.04248025268316269,
+      "q_b_autoencoder": 0.18938593566417694
+    },
+    "early_stopping": {
+      "minimum_validation_loss": 0.8117900274168605,
+      "epoch_of_minimum": 197,
+      "epoch_validation_loss_began_worsening": 15,
+      "early_stopping_epoch": null,
+      "patience": 10,
+      "min_delta": 0.0,
+      "epochs_run": 200
+    },
+    "environment": {
+      "python_version": "3.13.16",
+      "python_executable": "/usr/bin/python3",
+      "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+      "torch_version": "2.14.1+cu130",
+      "torch_cuda_version": "13.0",
+      "cudnn_version": 92800,
+      "cuda_available": true,
+      "gpu": {
+        "name": "NVIDIA L4",
+        "total_memory_gib": 22.03,
+        "total_memory_mib": 22563,
+        "capability": "8.9",
+        "bf16_supported": true
+      },
+      "nvidia_driver": "580.82.07",
+      "system_ram": {
+        "total_gb": 52.96,
+        "available_gb": 47.24,
+        "used_percent": 10.8
+      },
+      "disk": {
+        "path": "/content/Endsem/experiments/E22_FPN_CrissCross_Mamba",
+        "free_gb": 222.83,
+        "total_gb": 235.68
+      },
+      "numpy_version": "2.4.6",
+      "packages": {
+        "torchvision": "0.29.1+cu130",
+        "timm": "1.0.31",
+        "thop": "0.1.1",
+        "einops": "0.8.2",
+        "sklearn": "1.6.1",
+        "mamba_ssm": null
+      }
+    }
+  },
+  "dataset_audit": {
+    "dataset_root": "/content/data/mvtec_loco_anomaly_detection",
+    "per_category": {
+      "breakfast_box": {
+        "n_train": 351,
+        "n_val": 62,
+        "n_test_good": 102,
+        "n_test_logical": 83,
+        "n_test_structural": 90
+      },
+      "juice_bottle": {
+        "n_train": 335,
+        "n_val": 54,
+        "n_test_good": 94,
+        "n_test_logical": 142,
+        "n_test_structural": 94
+      },
+      "pushpins": {
+        "n_train": 372,
+        "n_val": 69,
+        "n_test_good": 138,
+        "n_test_logical": 91,
+        "n_test_structural": 81
+      },
+      "screw_bag": {
+        "n_train": 360,
+        "n_val": 60,
+        "n_test_good": 122,
+        "n_test_logical": 137,
+        "n_test_structural": 82
+      },
+      "splicing_connectors": {
+        "n_train": 360,
+        "n_val": 60,
+        "n_test_good": 119,
+        "n_test_logical": 108,
+        "n_test_structural": 85
+      }
+    },
+    "pooled": {
+      "n_train_normal": 1778,
+      "n_validation_normal": 305,
+      "n_test_good": 575,
+      "n_test_logical": 561,
+      "n_test_structural_excluded": 432,
+      "n_images_final_auroc": 1136,
+      "structural_included_in_final_auroc": 0
+    },
+    "warnings": []
+  },
+  "environment": {
+    "python_version": "3.13.16",
+    "python_executable": "/usr/bin/python3",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch_version": "2.14.1+cu130",
+    "torch_cuda_version": "13.0",
+    "cudnn_version": 92800,
+    "cuda_available": true,
+    "gpu": {
+      "name": "NVIDIA L4",
+      "total_memory_gib": 22.03,
+      "total_memory_mib": 22563,
+      "capability": "8.9",
+      "bf16_supported": true
+    },
+    "nvidia_driver": "580.82.07",
+    "system_ram": {
+      "total_gb": 52.96,
+      "available_gb": 47.32,
+      "used_percent": 10.6
+    },
+    "disk": {
+      "path": "/content/Endsem/experiments/E22_FPN_CrissCross_Mamba",
+      "free_gb": 222.93,
+      "total_gb": 235.68
+    },
+    "numpy_version": "2.4.6",
+    "packages": {
+      "torchvision": "0.29.1+cu130",
+      "timm": "1.0.31",
+      "thop": "0.1.1",
+      "einops": "0.8.2",
+      "sklearn": "1.6.1",
+      "mamba_ssm": null
+    }
+  }
+}
